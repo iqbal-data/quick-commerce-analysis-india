@@ -4,8 +4,6 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![pandas](https://img.shields.io/badge/pandas-data%20analysis-150458) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange)
 
----
-
 ## Introduction
 
 India's quick-commerce market is crowded, and platforms compete on delivery speed, price and service quality. This project analyses order-level data from **Blinkit, Zepto, Swiggy Instamart, Big Basket, Flipkart Minutes, Amazon Now, Dunzo and Jio Mart** to find out who is winning, why, and where the next growth opportunities are.
@@ -14,9 +12,9 @@ The notebook walks from data checking to business recommendations, so it works b
 
 ## Dataset File
 
-- **File used:** `quick_commerce_data_modified_cleaned.csv`
+- **File used:** `quick_commerce_data.csv`
 - **Size:** 947,752 rows x 13 columns
-- **Location:** `data/quick_commerce_data_modified_cleaned.csv` (add the file here, or paste your Kaggle / Drive link: `[ADD DATASET LINK]`)
+- **Location:** `In Raw_csv` 
 - **Data quality:** no missing values in any column
 
 ## Question To Solve
@@ -65,13 +63,10 @@ Seven specific questions are answered:
 ## KPI Headline
 
 - **Total Orders:** 947,752
-- **Total Revenue** (sum of `Order_Value`) by platform
-- **Average Order Value (AOV)** by platform
-- **Average Customer Rating** and rating distribution
-- **Average Delivery Time** (minutes)
-- **Discount Usage Rate** and AOV with vs without discount
-- **Operational Efficiency Score** (volume vs delivery speed)
-- **Strong Market Count** (company-city pairs meeting rating, speed and volume targets)
+- **Total Revenue:** 541,082,997
+- **Average Order Value (AOV):** 532
+- **Average Customer Rating:** 3.0
+- **Average Delivery Time:** 16 Minutes
 
 ## Analysis
 
@@ -87,17 +82,59 @@ Seven specific questions are answered:
 ## Every KPI Depth Explained and Insights
 
 ### 1. Total Revenue
-Sum of `Order_Value` per company.
+```python
+# Total order value per company, highest first
+total_revenue_by_company = (
+    df.groupby("Company")["Order_Value"]
+      .sum()
+      .sort_values(ascending=False)
+)
+
+plt.figure(figsize=(8, 5))
+total_revenue_by_company.plot(kind="bar")
+plt.title("Total Revenue by Company")
+plt.xlabel("Company")
+plt.ylabel("Total Revenue (INR)")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+```
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/99b000fc-2c0b-4ba1-a55c-e5a9872cdacd" width="610">
+</p>
+
 - **Swiggy Instamart** leads at about 76M, followed by Blinkit and Zepto.
 - **Jio Mart** is lowest at about 57M.
 
 ### 2. Average Order Value
-Mean `Order_Value` per company.
+```python
+# Mean order value per company, highest first
+avg_order_value_by_company = (
+    df.groupby("Company")["Order_Value"]
+      .mean()
+      .sort_values(ascending=False)
+)
+
+plt.figure(figsize=(8, 5))
+plt.stem(avg_order_value_by_company.index, avg_order_value_by_company.values)
+plt.title("Average Order Value by Company")
+plt.xlabel("Company")
+plt.ylabel("Average Order Value (INR)")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+```
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/bde17553-f863-4ba4-ac6a-082454b156ca" width="610">
+</p>
+
 - Order counts are nearly identical (about 118k per platform), so revenue differences come from **order value, not order volume**.
 - Swiggy Instamart leads at about 645 per order; Jio Mart trails at about 480.
 
 ### 3. Customer Rating
-Mean and distribution of `Customer_Rating`.
+```python
+
+```
 - **Blinkit** rates best (about 3.6) with the most 4- and 5-star ratings.
 - **Dunzo** rates worst (about 2.4); most of its ratings are 1 to 3 stars.
 - The other platforms sit between about 2.8 and 3.3.
