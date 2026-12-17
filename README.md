@@ -12,9 +12,8 @@ The notebook walks from data checking to business recommendations, so it works b
 
 ## Dataset File
 
-- **Raw File used:** `quick_commerce_data.csv`
+- **Raw File used:** `quick_commerce_data.csv` (Download From How to Download Section At End of Project)
 - **Size:** 947,752 rows x 13 columns
-- **Location:** `In this Repository` 
 - **Code File:** `quick_commerce_analysis.ipynb`
 
 ## Question To Solve
@@ -360,7 +359,7 @@ The analysis shows that quick-commerce leadership is not one thing: **Swiggy Ins
 
 ## How to Download and Use Project
 
-1. **Download the dataset** as `quick_commerce_data.csv`.
+1. **Download the dataset** From this Link [Click here to view the dataset](https://drive.google.com/drive/folders/1izPKp12KxTswU7dsQ-qa-J_woSNbFTye?usp=sharing).
 2. **Update the path** in the notebook's first code cell:
    ```python
    DATA_PATH = "data/quick_commerce_data.csv"
